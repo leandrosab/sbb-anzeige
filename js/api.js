@@ -2,7 +2,7 @@
  * SBB API Module
  * Verwendet die öffentliche Transport API der Schweiz (transport.opendata.ch)
  */
-
+//test
 const API_BASE = 'https://transport.opendata.ch/v1';
 
 /**
