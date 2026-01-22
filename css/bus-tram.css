@@ -1,0 +1,200 @@
+/* Bus/Tram Anzeige - Exakter SBB/VBZ Stil */
+
+.bus-tram-display {
+    min-height: 100vh;
+    background: #000000;
+    font-family: 'Roboto', 'Arial', sans-serif;
+    padding: 0;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px 0 rgba(0,0,0,0.18);
+    margin-top: 30px;
+    max-width: 700px;
+    width: 100%;
+    animation: fadeInUp 0.7s cubic-bezier(.23,1.02,.32,1) both;
+}
+
+.display-header {
+    background: #000;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+}
+
+.station-name {
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 200, 0, 0.8);
+    letter-spacing: 0.5px;
+}
+
+.current-time {
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 200, 0, 0.8);
+    font-family: 'Roboto', sans-serif;
+}
+
+.departures-container {
+    padding: 20px 30px;
+    background: #000;
+}
+
+.departures-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.5s;
+}
+
+/* Einzelne Abfahrt - LED Anzeige Stil */
+.departure-row {
+    display: grid;
+    grid-template-columns: 45px 1fr auto;
+    gap: 15px;
+    padding: 8px 0;
+    background: transparent;
+    align-items: center;
+    border: none;
+}
+
+.departure-row:hover {
+    background: transparent;
+}
+
+/* Linie */
+.departure-row {
+    display: grid;
+    grid-template-columns: 45px 1fr auto;
+    gap: 15px;
+    padding: 8px 0;
+    background: transparent;
+    align-items: center;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.18s, box-shadow 0.18s;
+    animation: fadeInUp 0.5s;
+}
+.departure-row:hover {
+    background: rgba(255,204,0,0.08);
+    box-shadow: 0 2px 12px 0 rgba(255,204,0,0.08);
+}
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: none; }
+    }
+    text-align: left;
+    color: #ffcc00;
+    background: transparent !important;
+}
+
+/* Alle Linien-Klassen überschreiben */
+.line-tram, .line-bus, .line-trolley, .line-metro, .line-ship, .line-funicular, .line-default {
+    background: transparent !important;
+    color: #ffcc00 !important;
+}
+
+/* Ziel */
+.departure-destination {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffcc00;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Info (Minuten / Icon) */
+.departure-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    font-size: 1rem;
+}
+
+.departure-icon {
+    width: 28px;
+    height: 28px;
+    fill: #ffcc00;
+}
+
+.departure-minutes {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffcc00;
+    min-width: 30px;
+    text-align: right;
+}
+
+.departure-minutes.soon {
+    color: #ffcc00;
+}
+
+/* Verstecke alte Elemente */
+.departure-time {
+    display: none;
+}
+
+.departure-delay {
+    display: none;
+}
+
+.departure-platform {
+    display: none;
+}
+
+/* Spezielle Zustände */
+.departure-row.delayed {
+    border-left: none;
+}
+
+.departure-row.cancelled {
+    opacity: 0.4;
+}
+
+.departure-row.cancelled .departure-destination {
+    text-decoration: line-through;
+}
+
+/* Keine Verbindungen */
+.no-departures {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 204, 0, 0.5);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .display-header {
+        padding: 12px 15px;
+    }
+
+    .departures-container {
+        padding: 15px 20px;
+    }
+
+    .departure-row {
+        grid-template-columns: 40px 1fr auto;
+        gap: 10px;
+    }
+
+    .line-badge {
+        font-size: 1.2rem;
+    }
+
+    .departure-destination {
+        font-size: 1.2rem;
+    }
+
+    .departure-minutes {
+        font-size: 1.2rem;
+    }
+}

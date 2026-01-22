@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBB Anzeigetafel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bus-tram.css">
+    <link rel="stylesheet" href="css/train.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Suchbereich -->
+        <div id="search-container" class="search-container">
+            <div class="search-wrapper">
+                <div class="sbb-logo">
+                    <svg viewBox="0 0 80 24" class="logo-svg">
+                        <rect x="0" y="0" width="80" height="24" fill="#eb0000" rx="2"/>
+                        <text x="40" y="17" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="13" font-weight="bold">SBB CFF FFS</text>
+                    </svg>
+                </div>
+                <h1>Abfahrten</h1>
+                <div class="search-box">
+                    <input type="text" id="station-input" placeholder="Haltestelle eingeben..." autocomplete="off">
+                    <div id="suggestions" class="suggestions"></div>
+                </div>
+                <div id="station-type-selector" class="station-type-selector hidden">
+                    <button id="btn-bus-tram" class="type-btn active">
+                        <span class="icon">🚌</span> Bus / Tram
+                    </button>
+                    <button id="btn-train" class="type-btn">
+                        <span class="icon">🚆</span> Zug
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anzeigebereich -->
+        <div id="display-container" class="display-container hidden">
+            <!-- Bus/Tram Anzeige -->
+            <div id="bus-tram-display" class="bus-tram-display hidden">
+                <div class="display-header">
+                    <button id="back-btn-bus" class="back-btn">← Zurück</button>
+                    <div class="station-name" id="bus-station-name">Haltestelle</div>
+                    <div class="current-time" id="bus-current-time">00:00</div>
+                </div>
+                <div class="departures-container">
+                    <div id="bus-departures" class="departures-list"></div>
+                </div>
+            </div>
+
+            <!-- Zug Anzeige (Bahnhofstafel) -->
+            <div id="train-display" class="train-display hidden">
+                <div id="disruption-banner" class="disruption-banner hidden">
+                    <div class="disruption-icon">
+                        <svg viewBox="0 0 24 24" fill="#eb0000">
+                            <path d="M13 3L4 14h7v7l9-11h-7V3z"/>
+                        </svg>
+                    </div>
+                    <div class="disruption-text" id="disruption-text"></div>
+                </div>
+                <div class="train-header">
+                    <button id="back-btn-train" class="back-btn">← Zurück</button>
+                    <div class="station-name" id="train-station-name">Bahnhof</div>
+                    <div class="train-time-display">
+                        <div class="train-current-time" id="train-current-time">00:00:00</div>
+                    </div>
+                </div>
+                <div class="train-table-header">
+                    <div class="col-time"></div>
+                    <div class="col-train"></div>
+                    <div class="col-destination">Nach</div>
+                    <div class="col-platform">Gleis</div>
+                    <div class="col-info">Hinweis</div>
+                </div>
+                <div id="train-departures" class="train-departures-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

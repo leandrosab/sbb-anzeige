@@ -1,0 +1,395 @@
+/* Zug Anzeige - Exakter SBB Bahnhofstafel-Stil */
+
+.train-display {
+    min-height: 100vh;
+    background: #003399;
+    font-family: 'Roboto', 'Arial', sans-serif;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px 0 rgba(0,0,0,0.18);
+    margin-top: 30px;
+    max-width: 900px;
+    width: 100%;
+    animation: fadeInUp 0.7s cubic-bezier(.23,1.02,.32,1) both;
+}
+
+/* Störungsmeldung Banner */
+.disruption-banner {
+    background: #eb0000;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.disruption-banner.hidden {
+    display: none;
+}
+
+.disruption-icon {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.disruption-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.disruption-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.disruption-text strong {
+    font-weight: 700;
+}
+
+.train-header {
+    background: #003399;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+}
+
+.train-station-info {
+    display: none;
+}
+
+.train-station-name {
+    display: none;
+}
+
+.train-subtitle {
+    display: none;
+}
+
+.train-time-display {
+    text-align: left;
+}
+
+.train-current-time {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.train-current-date {
+    display: none;
+}
+
+/* Tabellen-Header */
+.train-table-header {
+    display: grid;
+    grid-template-columns: 70px 90px 1fr 60px 90px;
+    gap: 10px;
+    padding: 8px 20px;
+    background: #003399;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Abfahrtsliste */
+.train-departures-list {
+    padding: 0;
+    background: #003399;
+    animation: fadeIn 0.5s;
+}
+
+/* Einzelne Zugabfahrt */
+.train-row {
+    display: grid;
+    grid-template-columns: 70px 90px 1fr 60px 90px;
+    gap: 10px;
+    padding: 8px 20px;
+    background: #003399;
+    margin-bottom: 0;
+    align-items: start;
+    border-left: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.train-row:nth-child(odd) {
+    background: #002d85;
+}
+
+.train-row:hover {
+    background: #0044bb;
+}
+
+.train-row.delayed {
+    border-left: none;
+}
+
+.train-row.cancelled {
+    opacity: 1;
+}
+
+/* Zeit Spalte */
+.col-time {
+    text-align: left;
+}
+
+.train-time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Zug Spalte */
+.col-train {
+    text-align: left;
+}
+
+.train-type-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: auto;
+    text-align: left;
+    background: transparent;
+    color: white;
+}
+
+/* Zugtyp Farben - SBB Stil */
+.train-s {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 1px 6px;
+    font-weight: 700;
+}
+
+.train-ic {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-ice {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-ir {
+    background: transparent;
+    color: white;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.train-re {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-ec {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-rj {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-tgv {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+.train-default {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+/* Ziel Spalte */
+.col-destination {
+    overflow: hidden;
+}
+
+.train-destination {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.train-row.cancelled .train-destination {
+    text-decoration: none;
+}
+
+/* Via Text */
+.train-via {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 2px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.train-via::before {
+    content: 'via ';
+    color: rgba(255,255,255,0.6);
+}
+
+/* Gleis Spalte */
+.col-platform {
+    text-align: right;
+}
+
+.train-platform {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    background: transparent;
+    padding: 0;
+    display: inline;
+    min-width: auto;
+}
+
+.train-platform-sector {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    margin-left: 5px;
+}
+
+.train-platform.changed {
+    background: transparent;
+    color: #ffcc00;
+    animation: none;
+}
+
+/* Info Spalte */
+.col-info {
+    text-align: left;
+}
+
+.train-info {
+    font-size: 0.9rem;
+}
+
+.train-row {
+    display: grid;
+    grid-template-columns: 70px 90px 1fr 60px 90px;
+    gap: 10px;
+    padding: 8px 20px;
+    background: #003399;
+    margin-bottom: 0;
+    align-items: start;
+    border-left: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: background 0.18s, box-shadow 0.18s;
+    animation: fadeInUp 0.5s;
+}
+.train-row:nth-child(odd) {
+    background: #002d85;
+}
+.train-row:hover {
+    background: #0044bb;
+    box-shadow: 0 2px 12px 0 rgba(0,51,153,0.10);
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+}
+}
+
+/* Zusatzinfo-Zeile */
+.train-additional-info {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    color: #00ccff;
+    padding: 5px 0 0 0;
+    font-weight: 400;
+}
+
+/* Keine Verbindungen */
+.no-trains {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    font-weight: 400;
+    background: #003399;
+}
+
+/* Loading */
+.train-departures-list .loading {
+    background: #003399;
+}
+
+/* Hide via column */
+.col-via {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .train-table-header,
+    .train-row {
+        grid-template-columns: 55px 70px 1fr 45px 70px;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .train-time {
+        font-size: 1rem;
+    }
+
+    .train-destination {
+        font-size: 1rem;
+    }
+
+    .train-type-badge {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .train-table-header {
+        display: none;
+    }
+
+    .train-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px 12px;
+    }
+
+    .col-time { order: 1; min-width: 50px; }
+    .col-train { order: 2; min-width: 60px; }
+    .col-platform { order: 3; margin-left: auto; min-width: 40px; text-align: right; }
+    .col-destination { order: 4; width: 100%; }
+    .col-info { order: 5; width: 100%; }
+}
